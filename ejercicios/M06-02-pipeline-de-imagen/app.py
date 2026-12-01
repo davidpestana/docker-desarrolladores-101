@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 def saludo(nombre: str) -> str:
     """Regla de negocio que cubren las pruebas."""
-    return f"Hola, {nombre.strip().title()}"
+    return f"Hola, {nombre.strip()}"
 
 
 @app.get("/")
