@@ -1,0 +1,13 @@
+# Service: un punto de entrada estable delante de los Pods con la etiqueta app=saludos.
+apiVersion: v1
+kind: Service
+metadata:
+  name: saludos
+spec:
+  type: NodePort
+  selector:
+    app: saludos            # reparte entre los Pods con esta etiqueta
+  ports:
+    - port: 80              # puerto del Service dentro del clúster
+      targetPort: 8000      # puerto del contenedor
+      nodePort: 30080       # puerto del nodo; kind lo publica en 127.0.0.1:8071

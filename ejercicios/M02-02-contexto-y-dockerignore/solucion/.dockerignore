@@ -1,0 +1,17 @@
+# Lo que NO se envía al motor al construir (contexto de construcción)
+
+# Secretos y configuración local
+.env
+
+# Datos de trabajo que la API no necesita
+datos/
+
+# Control de versiones y cachés
+.git
+.gitignore
+__pycache__/
+
+# Ficheros de construcción y la solución del lab
+Dockerfile
+.dockerignore
+solucion/

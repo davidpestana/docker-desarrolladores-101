@@ -1,0 +1,4 @@
+# Lo que no necesita la imagen: la solución, los ficheros de Compose y la caché de Python
+solucion/
+compose*.yaml
+__pycache__/

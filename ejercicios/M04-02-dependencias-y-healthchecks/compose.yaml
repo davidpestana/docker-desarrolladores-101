@@ -1,0 +1,21 @@
+# API de mensajes + PostgreSQL con datos de ejemplo que tardan en cargarse
+services:
+  api:
+    build: .
+    image: mensajes:m04-02
+    ports:
+      - "8042:8000"
+    environment:
+      DATABASE_URL: postgresql://curso:curso@db:5432/curso
+    depends_on:
+      - db                        # solo espera a que el contenedor db haya arrancado
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    volumes:
+      # Los .sql de esta carpeta se ejecutan al inicializar una base de datos vacía
+      - ./initdb:/docker-entrypoint-initdb.d:ro

@@ -1,0 +1,9 @@
+# Segunda forma de equivocarse: pasar el token como argumento de construcción
+FROM python:3.12-slim
+
+WORKDIR /app
+
+ARG TOKEN
+RUN test -n "$TOKEN" && echo "Descarga privada autorizada con un token de ${#TOKEN} caracteres"
+
+CMD ["python", "-c", "print('imagen lista')"]

@@ -1,0 +1,38 @@
+# Nombre de proyecto propio: evita chocar con otras carpetas «solucion»
+name: m05-00-solucion
+
+# La base de datos va en una red propia («datos») para que no la vea cualquiera
+services:
+  api:
+    build: .
+    ports:
+      - "8050:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: curso
+      DB_USER: curso
+      DB_PASSWORD: curso
+    networks:
+      - frontal
+      - datos      # la API tiene que estar también en la red de la base de datos
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    networks:
+      - datos
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curso -d curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+networks:
+  frontal:
+  datos:

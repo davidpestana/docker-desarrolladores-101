@@ -1,0 +1,28 @@
+# Nombre de proyecto propio: evita chocar con otras carpetas «solucion»
+name: m05-02-solucion
+
+services:
+  api:
+    build: .
+    ports:
+      - "8052:8000"          # avería 1: el contenedor escucha en el 8000
+    environment:
+      DB_HOST: db            # avería 2: el nombre del servicio es «db»
+      DB_NAME: curso
+      DB_USER: curso
+      DB_PASSWORD: curso     # avería 3: faltaba la credencial
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curso -d curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

@@ -1,0 +1,15 @@
+# API «quién soy»: tal cual, corre como root (no hay USER)
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+
+# Carpeta donde la API deja sus informes
+RUN mkdir /datos
+
+EXPOSE 8000
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]

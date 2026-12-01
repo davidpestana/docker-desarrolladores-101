@@ -1,0 +1,29 @@
+# API de mensajes + PostgreSQL: lo que todo el equipo necesita siempre
+services:
+  api:
+    build: .
+    image: mensajes:m04-04
+    ports:
+      - "8044:8000"
+    environment:
+      DATABASE_URL: postgresql://curso:curso@db:5432/curso
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "curso", "-d", "curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  datos:

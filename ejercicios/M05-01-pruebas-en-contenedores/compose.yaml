@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8051:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: curso
+      DB_USER: curso
+      DB_PASSWORD: curso
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    # Datos en memoria: al borrar el contenedor no queda nada (BD de usar y tirar)
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curso -d curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "name": "docker-desarrolladores-101",
+      "path": "/home/david/Cursos/docker-desarrolladores-101"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true
+    }
+  }
+}

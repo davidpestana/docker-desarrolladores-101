@@ -1,0 +1,24 @@
+# Los mismos contenedores que los comandos docker run de la demostración, en un solo fichero
+services:
+  api:                                  # docker run --name ... mensajes:m04-00
+    build: .                            # docker build -t mensajes:m04-00 .
+    image: mensajes:m04-00
+    ports:
+      - "8040:8000"                     # -p 8040:8000
+    environment:                        # -e DATABASE_URL=...
+      DATABASE_URL: postgresql://curso:curso@db:5432/curso
+    depends_on:
+      - db                              # el orden en que lanzabas los comandos
+
+  db:                                   # docker run --name ... postgres:16-alpine
+    image: postgres:16-alpine
+    environment:                        # -e POSTGRES_USER=... (x3)
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    volumes:
+      - datos:/var/lib/postgresql/data  # -v m04-00-datos:/var/lib/postgresql/data
+
+volumes:
+  datos:                                # docker volume create
+# La red no aparece: Compose crea una por proyecto (docker network create)

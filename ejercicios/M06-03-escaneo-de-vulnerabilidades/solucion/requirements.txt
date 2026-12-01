@@ -1,0 +1,3 @@
+# Versiones actuales, fijadas; se revisan cuando el escáner avisa
+flask==3.1.0
+gunicorn==23.0.0

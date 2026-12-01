@@ -1,0 +1,17 @@
+# Variante del reto: las dependencias en un entorno virtual DENTRO de /app (como node_modules)
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# El entorno virtual vive en /app/.venv: un bind mount sobre /app lo tapa
+COPY requirements.txt .
+RUN python -m venv /app/.venv && /app/.venv/bin/pip install --no-cache-dir -r requirements.txt
+ENV PATH="/app/.venv/bin:$PATH"
+
+COPY app.py .
+
+EXPOSE 8000
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]

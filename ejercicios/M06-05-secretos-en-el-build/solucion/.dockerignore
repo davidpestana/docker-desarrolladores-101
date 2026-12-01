@@ -1,0 +1,4 @@
+# El token nunca entra en el contexto: el secreto se lee aparte con --secret
+token.txt
+capas/
+*.tar

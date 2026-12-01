@@ -1,0 +1,48 @@
+# Nombre de proyecto propio: evita chocar con otras carpetas «solucion»
+name: m05-01-solucion
+
+services:
+  api:
+    build:
+      context: .
+      target: final
+    ports:
+      - "8051:8000"
+    environment:
+      DB_HOST: db
+      DB_NAME: curso
+      DB_USER: curso
+      DB_PASSWORD: curso
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Las pruebas, en su propio servicio: solo existe si se pide el perfil «pruebas»
+  pruebas:
+    build:
+      context: .
+      target: test
+    profiles: ["pruebas"]
+    environment:
+      DB_HOST: db
+      DB_NAME: curso
+      DB_USER: curso
+      DB_PASSWORD: curso
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    # Datos en memoria: al borrar el contenedor no queda nada (BD de usar y tirar)
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curso -d curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

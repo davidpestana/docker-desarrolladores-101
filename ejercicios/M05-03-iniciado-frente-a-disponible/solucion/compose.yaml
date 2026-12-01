@@ -1,0 +1,44 @@
+# Nombre de proyecto propio: evita chocar con otras carpetas «solucion»
+name: m05-03-solucion
+
+services:
+  api:
+    build: .
+    ports:
+      - "8053:8000"
+    environment:
+      ARRANQUE_SEGUNDOS: "20"   # la API tarda 20 s en estar lista
+      DB_HOST: db
+      DB_NAME: curso
+      DB_USER: curso
+      DB_PASSWORD: curso
+    # Disponible = /salud responde 200 (ha arrancado y llega a la base de datos)
+    healthcheck:
+      test: ["CMD", "python", "comprobar_salud.py"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Reto: un cliente que necesita la API disponible, no solo iniciada
+  informe:
+    image: python:3.12-slim
+    command: ["python", "-c", "import urllib.request; print(urllib.request.urlopen('http://api:8000/datos').read().decode())"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U curso -d curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

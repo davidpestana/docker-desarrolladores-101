@@ -1,0 +1,29 @@
+# Solución del lab M04-02: la API espera a que la base de datos esté sana
+name: m04-02-solucion
+
+services:
+  api:
+    build: .
+    image: mensajes:m04-02
+    ports:
+      - "8042:8000"
+    environment:
+      DATABASE_URL: postgresql://curso:curso@db:5432/curso
+    depends_on:
+      db:
+        condition: service_healthy   # espera a que el healthcheck de db pase
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h localhost: pregunta por TCP, como lo hará la API (no por el socket local)
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "curso", "-d", "curso"]
+      interval: 2s
+      timeout: 3s
+      retries: 30

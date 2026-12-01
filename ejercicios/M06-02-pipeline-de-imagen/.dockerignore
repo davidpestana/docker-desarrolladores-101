@@ -1,0 +1,6 @@
+# Fuera del contexto de construcción: pruebas, cachés y el workflow
+test_*.py
+requirements-pruebas.txt
+__pycache__/
+.pytest_cache/
+solucion/

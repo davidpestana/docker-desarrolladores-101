@@ -1,0 +1,2 @@
+# Solo para desarrollar y probar: no hace falta para servir la API
+pytest==8.3.4

@@ -1,0 +1,3 @@
+# Credenciales locales: nunca al repositorio
+.env
+secretos/

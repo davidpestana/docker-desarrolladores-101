@@ -1,0 +1,4 @@
+# Versiones de hace unos años, fijadas y nunca revisadas
+flask==2.0.1
+werkzeug==2.0.1
+gunicorn==20.0.4

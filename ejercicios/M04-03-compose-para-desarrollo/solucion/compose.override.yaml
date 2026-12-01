@@ -1,0 +1,10 @@
+# Solo para desarrollo: Compose lo fusiona con compose.yaml al hacer "docker compose up"
+services:
+  api:
+    # Servidor de desarrollo de Flask: recarga el código al guardar y muestra los errores
+    command: ["flask", "--app", "app", "--debug", "run", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      APP_ENTORNO: desarrollo
+      PYTHONDONTWRITEBYTECODE: "1"   # que Python no deje __pycache__ en tu carpeta
+    volumes:
+      - .:/app                       # tu carpeta sustituye al código copiado en la imagen

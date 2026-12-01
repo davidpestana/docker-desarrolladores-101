@@ -1,0 +1,32 @@
+# Solución del lab M04-01: API de mensajes + PostgreSQL
+name: m04-01-solucion
+
+services:
+  api:
+    build: .                      # construye la imagen con el Dockerfile de esta carpeta
+    image: mensajes:m04-01        # y le pone este nombre
+    ports:
+      - "8041:8000"               # puerto del host : puerto del contenedor
+    environment:
+      DATABASE_URL: postgresql://curso:curso@db:5432/curso
+    networks:
+      - interna
+    depends_on:
+      - db                        # arranca db antes que api
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: curso
+      POSTGRES_PASSWORD: curso
+      POSTGRES_DB: curso
+    volumes:
+      - datos:/var/lib/postgresql/data
+    networks:
+      - interna
+
+networks:
+  interna:
+
+volumes:
+  datos:

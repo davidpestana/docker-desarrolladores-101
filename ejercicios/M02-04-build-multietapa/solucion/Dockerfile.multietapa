@@ -1,0 +1,16 @@
+# Servicio Go en DOS etapas: se compila en una imagen grande y se ejecuta en una mínima
+
+# --- Etapa 1: compilación (SDK de Go completo) ---
+FROM golang:1.23-alpine AS compilacion
+WORKDIR /src
+COPY go.mod main.go ./
+# Binario estático: sin dependencias de bibliotecas C del sistema
+RUN CGO_ENABLED=0 go build -o /saludos .
+
+# --- Etapa 2: ejecución (solo el binario) ---
+FROM gcr.io/distroless/static-debian12:nonroot
+# Copia el binario desde la etapa de compilación; nada más pasa a esta imagen
+COPY --from=compilacion /saludos /saludos
+EXPOSE 8000
+# La imagen base ya define un usuario sin privilegios (nonroot)
+ENTRYPOINT ["/saludos"]

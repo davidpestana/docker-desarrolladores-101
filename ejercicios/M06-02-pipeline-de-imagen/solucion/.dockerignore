@@ -1,0 +1,6 @@
+# Fuera del contexto de construcción: pruebas y cachés
+test_*.py
+requirements-pruebas.txt
+__pycache__/
+.pytest_cache/
+imagen.yml

@@ -1,0 +1,26 @@
+# Deployment: mantiene 3 Pods vivos con la imagen saludos:m07.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: saludos
+spec:
+  replicas: 3                     # cuántas copias quieres en marcha
+  selector:
+    matchLabels:
+      app: saludos                # qué Pods son «míos»
+  template:                       # plantilla de cada Pod
+    metadata:
+      labels:
+        app: saludos
+    spec:
+      containers:
+        - name: api
+          image: saludos:m07
+          imagePullPolicy: IfNotPresent   # usa la imagen cargada con kind load, sin ir a un registro
+          ports:
+            - containerPort: 8000
+          readinessProbe:                 # el equivalente al healthcheck de Compose
+            httpGet:
+              path: /salud
+              port: 8000
+            periodSeconds: 5
