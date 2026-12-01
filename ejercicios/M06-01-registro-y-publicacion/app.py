@@ -10,3 +10,4 @@ app = Flask(__name__)
 def inicio():
     # VERSION se fija al construir la imagen (ARG → ENV en el Dockerfile)
     return jsonify(servicio="saludos", version=os.environ.get("VERSION", "dev"))
+ 
